@@ -13,6 +13,8 @@ RAG demos don't:
    corpus, for demo purposes) are semantically related to — and therefore potentially affected
    by — that change.
 
+**Docs:** [Project overview](https://claude.ai/code/artifact/4d5ce9c2-3199-48a4-a818-d0dfd3cb4b2e) (what/why, with real examples) · [Learning guide](https://claude.ai/code/artifact/700b131b-d31c-490c-b8ce-dcb38c9aad2a) (RAG concepts + a full code walkthrough, for anyone new to RAG)
+
 ## Why this over a standard RAG chatbot
 
 Generic "chat with your PDFs" RAG is table stakes now. The two features above target the
