@@ -44,14 +44,14 @@ query ──► vector search (top 25) ──► cross-encoder rerank (bge-reran
                               clauses that didn't score high enough to rerank in)
                                               │
                                               ▼
-                                    Claude: draft answer with inline citations
+                                    LLM: draft answer with inline citations
                                               │
                                               ▼
-                          Claude (independent pass): claim-by-claim verification
+                          LLM (independent pass): claim-by-claim verification
                           against original source text → per-claim confidence
 ```
 
-The graph expansion step is the concrete payoff of GraphRAG over plain vector RAK here: e.g. a
+The graph expansion step is the concrete payoff of GraphRAG over plain vector RAG here: e.g. a
 question about cybersecurity incident disclosure pulls in §229.106 by vector similarity, and
 the graph then adds §229.1301 (cross-referenced by §229.106) even though it doesn't mention
 "cybersecurity" and wouldn't rank in the top-k on embeddings alone.
@@ -60,7 +60,7 @@ the graph then adds §229.1301 (cross-referenced by §229.106) even though it do
 
 - **Backend:** FastAPI, Python. Embeddings + reranking via `fastembed` (local ONNX, BGE
   models — no separate embedding API key needed). Generation + verification via an LLM
-  (Groq's free-tier API by default, using Llama 3.3 70B with tool-calling for structured
+  (Groq's free-tier API by default, using GPT-OSS-120B with tool-calling for structured
   claim verification; swap in Claude/OpenAI by editing `app/generation`, `app/verification`,
   and `app/changes/differ.py` — each is a single thin client class).
 - **Vector store:** Qdrant (Docker).
@@ -70,7 +70,13 @@ the graph then adds §229.1301 (cross-referenced by §229.106) even though it do
   no key required, and queryable at any historical date (which is what powers change
   detection).
 
-## Setup
+## Quick start (already set up)
+
+If you've already run first-time setup once (below), `./start.sh` brings up Colima, the
+databases, the backend, and the frontend in one shot — safe to re-run, skips anything already
+running. `./stop.sh` stops the backend/frontend (add `--all` to also stop the databases).
+
+## First-time setup
 
 Requires Docker (or Colima), Python 3.11+, Node 18+.
 
