@@ -1,0 +1,62 @@
+[
+  {
+    "id": "POL-001",
+    "title": "Property Disclosure Policy",
+    "text": "Our annual report discloses the location and general character of our principal owned and leased facilities, including manufacturing plants and distribution centers, without breaking out utilization rates by reportable segment."
+  },
+  {
+    "id": "POL-002",
+    "title": "Legal Proceedings Reporting Threshold",
+    "text": "We disclose pending legal proceedings in our periodic filings only when the amount involved exceeds 10% of our current assets, and we do not separately disclose proceedings involving government environmental regulation below that threshold."
+  },
+  {
+    "id": "POL-003",
+    "title": "Risk Factor Disclosure Policy",
+    "text": "Our risk factor section lists risks in a generic order without a summary section, and we group all risks under a single 'general business risks' heading regardless of length."
+  },
+  {
+    "id": "POL-004",
+    "title": "Executive Compensation Disclosure",
+    "text": "We disclose total compensation for our principal executive officer, principal financial officer, and the three other most highly compensated executive officers in our Summary Compensation Table."
+  },
+  {
+    "id": "POL-005",
+    "title": "Related Party Transaction Review",
+    "text": "Transactions with related persons are reviewed by the audit committee only when the amount involved exceeds $120,000, consistent with our long-standing internal materiality threshold."
+  },
+  {
+    "id": "POL-006",
+    "title": "Board Diversity and Governance Disclosure",
+    "text": "We disclose the names and biographical information of director nominees but do not separately disclose board diversity characteristics or the specific skills matrix used in nominee selection."
+  },
+  {
+    "id": "POL-007",
+    "title": "Segment Property Utilization",
+    "text": "Our facilities disclosure does not identify which reportable segments use each principal property, as our properties are generally shared across segments."
+  },
+  {
+    "id": "POL-008",
+    "title": "Cybersecurity Incident Disclosure",
+    "text": "We disclose material cybersecurity incidents in our periodic reports on a best-efforts basis without a fixed disclosure timeline, and we do not maintain a standing board-level cybersecurity oversight description."
+  },
+  {
+    "id": "POL-009",
+    "title": "Climate and Environmental Risk Disclosure",
+    "text": "We include a brief statement on environmental matters in our risk factors but do not quantify climate-related capital expenditures or greenhouse gas emissions."
+  },
+  {
+    "id": "POL-010",
+    "title": "Registration Statement Cover Page Practices",
+    "text": "Our registration statement cover pages follow a standard internal template last updated several years ago and are not reviewed against current SEC forms before each filing."
+  },
+  {
+    "id": "POL-011",
+    "title": "Electronic Filing Format Policy",
+    "text": "We prepare and submit the majority of our filings in electronic format but retain a paper-based internal review and approval workflow before submission."
+  },
+  {
+    "id": "POL-012",
+    "title": "Smaller Reporting Company Scaled Disclosure",
+    "text": "As a smaller reporting company, we apply scaled disclosure accommodations across all applicable items without an annual reassessment of our eligibility status."
+  }
+]
