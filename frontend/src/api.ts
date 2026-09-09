@@ -9,8 +9,15 @@ async function post<T>(path: string, body: unknown): Promise<T> {
     body: JSON.stringify(body),
   });
   if (!res.ok) {
+    if (res.status >= 500) {
+      throw new Error(
+        "Something went wrong generating that answer — this can happen when a question " +
+          "pulls in an unusually large source section. Try rephrasing, or ask something " +
+          "more specific.",
+      );
+    }
     const text = await res.text();
-    throw new Error(`${res.status}: ${text}`);
+    throw new Error(`Request failed (${res.status}): ${text}`);
   }
   return res.json();
 }

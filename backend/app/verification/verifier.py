@@ -7,6 +7,30 @@ from groq import Groq
 from app.core.config import Settings
 from app.models.schemas import ClaimVerification, RetrievedClause
 
+# A handful of sections (e.g. §229.601's exhibit table) run to tens of thousands of
+# characters, and graph expansion can return a variable, unpredictable number of clauses.
+# Both a per-clause cap and a total budget are needed — either alone can still blow past the
+# free tier's tokens-per-minute limit.
+_MAX_CLAUSE_CHARS = 2500
+_MAX_TOTAL_SOURCE_CHARS = 6000
+
+
+def _format_sources(retrieved: list[RetrievedClause]) -> str:
+    blocks = []
+    total = 0
+    for r in retrieved:
+        c = r.clause
+        text = c.text
+        if len(text) > _MAX_CLAUSE_CHARS:
+            text = text[:_MAX_CLAUSE_CHARS] + " ... (truncated, section continues)"
+        block = f"[{c.id}] {c.citation} — {c.heading}\n{text}"
+        if total + len(block) > _MAX_TOTAL_SOURCE_CHARS and blocks:
+            break
+        blocks.append(block)
+        total += len(block)
+    return "\n\n".join(blocks)
+
+
 SYSTEM_PROMPT = """You are an independent fact-checker for a regulatory compliance assistant. \
 You will be given the ORIGINAL source clauses and a DRAFT ANSWER that was generated from them. \
 Do not trust the draft answer's own citations — re-derive them yourself.
@@ -69,10 +93,7 @@ class Verifier:
     def verify(
         self, draft_answer: str, retrieved: list[RetrievedClause]
     ) -> list[ClaimVerification]:
-        sources = "\n\n".join(
-            f"[{r.clause.id}] {r.clause.citation} — {r.clause.heading}\n{r.clause.text}"
-            for r in retrieved
-        )
+        sources = _format_sources(retrieved)
         try:
             completion = self.client.chat.completions.create(
                 model=self.settings.groq_model,

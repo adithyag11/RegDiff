@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     retrieval_top_k: int = 25
     rerank_top_k: int = 6
     graph_expand_hops: int = 1
+    graph_expand_max_neighbors: int = 6
 
 
 @lru_cache

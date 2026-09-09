@@ -36,6 +36,10 @@ class Retriever:
         top_ids = [r.clause.id for r in results]
         neighbor_ids = self.graph_store.get_neighbors(top_ids, self.settings.graph_expand_hops)
         new_neighbor_ids = [nid for nid in neighbor_ids if nid not in top_ids]
+        # PARENT_OF is matched undirected, so a section with many paragraphs (or several such
+        # sections in the top-k) can otherwise return dozens of neighbors — cap it so the LLM
+        # prompt built from `results` stays bounded regardless of how connected a clause is.
+        new_neighbor_ids = new_neighbor_ids[: self.settings.graph_expand_max_neighbors]
         if new_neighbor_ids:
             neighbor_clauses = self.vector_store.get_by_ids(new_neighbor_ids)
             results.extend(
